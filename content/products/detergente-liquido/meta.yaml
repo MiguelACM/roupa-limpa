@@ -1,0 +1,20 @@
+slug:
+  pt: detergente-liquido
+  en: liquid-detergent
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+ingredients:
+- proteases
+- limoneno
+- linalol
+fabricsSuitable:
+- algodao
+- ganga
+- poliester
+fabricsUnsuitable:
+- la
+- seda
+alternatives: []

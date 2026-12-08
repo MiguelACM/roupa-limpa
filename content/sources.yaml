@@ -1,0 +1,96 @@
+- id: cleanright-five-step
+  title: Follow the five step laundry guide
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/site-content/the-five-step-laundry-guide.html
+  accessed: '2026-12-06'
+  language: en
+- id: cleanright-wool-silk
+  title: Detergents for wool and silk
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/products/detergents-for-wool-and-silk.html
+  accessed: '2026-12-06'
+  language: en
+- id: cleanright-bleach
+  title: Bleach additives for laundry
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/products/bleach-additives-for-laundry.html
+  accessed: '2026-12-06'
+  language: en
+- id: cleanright-everyday
+  title: Detergents for everyday fabrics
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/products/detergents-for-everyday-fabrics.html
+  accessed: '2026-12-06'
+  language: en
+- id: cleanright-softeners
+  title: Fabric softeners
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/products/fabric-softeners.html
+  accessed: '2026-12-06'
+  language: en
+- id: cleanright-stain-removers
+  title: Stain removers
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/products/stain-removers.html
+  accessed: '2026-12-06'
+  language: en
+- id: cleanright-faq
+  title: Your questions answered
+  publisher: A.I.S.E. (cleanright.eu)
+  date: 2026
+  url: https://cleanright.eu/en/faq.html
+  accessed: '2026-12-06'
+  language: en
+- id: ginetex-joint-tips
+  title: Common tips for sustainable laundering
+  publisher: A.I.S.E., APPLiA and GINETEX
+  date: '2018-06-01'
+  url: https://www.ginetex.net/userfiles/files/Joint%20tips%20A_I_S_E_%20APPLiA%20and%20GINETEX.pdf
+  accessed: '2026-12-06'
+  language: en
+- id: nhs-contact-dermatitis
+  title: Contact dermatitis — Causes
+  publisher: NHS (UK)
+  date: '2023-05-03'
+  url: https://www.nhs.uk/conditions/contact-dermatitis/causes/
+  accessed: '2026-12-06'
+  language: en
+- id: nhs-atopic-eczema
+  title: Atopic eczema — Treatment
+  publisher: NHS (UK)
+  date: '2024-09-06'
+  url: https://www.nhs.uk/conditions/atopic-eczema/treatment/
+  accessed: '2026-12-06'
+  language: en
+- id: eu-detergents-2004
+  title: Regulation (EC) No 648/2004 on detergents (consolidated text), Annex VII
+  publisher: European Parliament and Council of the EU
+  date: '2015-06-01'
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02004R0648-20150601
+  accessed: '2026-12-06'
+  language: en
+- id: eu-detergents-2026
+  title: Regulation (EU) 2026/405 on detergents and surfactants (applies from 23 September 2029)
+  publisher: European Parliament and Council of the EU
+  date: '2026-02-11'
+  url: https://eur-lex.europa.eu/eli/reg/2026/405/oj
+  accessed: '2026-12-06'
+  language: en
+- id: sccs-fragrance-allergens
+  title: Opinion on fragrance allergens in cosmetic products (SCCS/1459/11)
+  publisher: Scientific Committee on Consumer Safety (European Commission)
+  date: '2012-06-26'
+  url: https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf
+  accessed: '2026-12-06'
+  language: en
+- id: iso-3758
+  title: ISO 3758:2023 Textiles — Care labelling code using symbols
+  publisher: International Organization for Standardization (ISO)
+  date: 2023
+  language: en

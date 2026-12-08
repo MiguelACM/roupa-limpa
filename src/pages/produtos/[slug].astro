@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { entriesOf } from '../../lib/site';
+import ProductView from '../../views/ProductView.astro';
+
+export const getStaticPaths = (() =>
+  entriesOf('products').map((entry) => ({
+    params: { slug: entry.meta.slug.pt },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<ProductView lang="pt" entry={entry} />

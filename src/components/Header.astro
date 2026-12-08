@@ -1,0 +1,124 @@
+---
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { pageUrl, sectionUrl } from '../lib/i18n/routes';
+import { isPageAvailable } from '../lib/site';
+import LanguageSwitch from './LanguageSwitch.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  counterpartUrl: string;
+  /** Key of the current nav item, for aria-current. */
+  current?: string;
+}
+const { lang, counterpartUrl, current } = Astro.props;
+const s = t(lang);
+const items = [
+  { key: 'guides', href: sectionUrl('guides', lang), label: s.navShort.guides },
+  { key: 'fabrics', href: sectionUrl('fabrics', lang), label: s.navShort.fabrics },
+  { key: 'products', href: sectionUrl('products', lang), label: s.navShort.products },
+  { key: 'ingredients', href: sectionUrl('ingredients', lang), label: s.navShort.ingredients },
+  { key: 'symbols', href: pageUrl('symbols', lang), label: s.navShort.symbols },
+  { key: 'allergies', href: pageUrl('allergies', lang), label: s.navShort.allergies },
+  { key: 'search', href: pageUrl('search', lang), label: s.navShort.search },
+].filter(
+  (item) => (item.key !== 'symbols' && item.key !== 'allergies') || isPageAvailable(item.key),
+);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <Logo href={pageUrl('home', lang)} name={s.siteName} />
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
+      {s.nav.menu}
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label={lang === 'pt' ? 'Principal' : 'Main'}>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <LanguageSwitch lang={lang} href={counterpartUrl} />
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initMenu } from '../scripts/menu';
+  initMenu();
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 72px;
+    flex-wrap: wrap;
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex: 1;
+  }
+  .main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+  }
+  .main-nav a:not(.lang-switch) {
+    display: block;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+  }
+  .main-nav a:hover,
+  .main-nav a[aria-current='page'] {
+    background: var(--color-guides);
+  }
+  .menu-button {
+    margin-left: auto;
+    font: 800 var(--size-base) var(--font-text);
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 4px 14px;
+    cursor: pointer;
+  }
+  @media (max-width: 860px) {
+    .main-nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: var(--space-4);
+    }
+    .main-nav ul {
+      flex-direction: column;
+    }
+    /* With JavaScript, the menu is collapsed behind the button; without it, always shown. */
+    :global(.js) .main-nav[data-open='false'] {
+      display: none;
+    }
+    .main-nav :global(.lang-switch) {
+      align-self: flex-start;
+    }
+  }
+  @media (min-width: 861px) {
+    .menu-button {
+      display: none;
+    }
+  }
+</style>

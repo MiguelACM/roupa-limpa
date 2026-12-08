@@ -1,0 +1,16 @@
+slug:
+  pt: secar-a-roupa
+  en: drying-laundry
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+order: 4
+fabrics:
+- algodao
+- la
+- seda
+- poliester
+productTypes:
+- amaciador

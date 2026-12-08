@@ -1,0 +1,15 @@
+slug:
+  pt: ganga
+  en: denim
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+washTemperatureMaxC: 40
+careSymbols:
+- wash-40
+- do-not-bleach
+- tumble-dry-low
+- line-dry
+- iron-150

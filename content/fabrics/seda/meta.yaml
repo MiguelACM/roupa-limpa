@@ -1,0 +1,15 @@
+slug:
+  pt: seda
+  en: silk
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+washTemperatureMaxC: 30
+careSymbols:
+- hand-wash
+- do-not-bleach
+- do-not-tumble-dry
+- flat-dry-shade
+- iron-110

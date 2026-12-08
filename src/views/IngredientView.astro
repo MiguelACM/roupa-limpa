@@ -1,0 +1,133 @@
+---
+/** Ingredient entry page (US2). Fields: data-model.md Ingredient. */
+import AllergenBadge from '../components/AllergenBadge.astro';
+import ClaimList from '../components/ClaimList.astro';
+import MedicalDisclaimer from '../components/MedicalDisclaimer.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Warning from '../components/Warning.astro';
+import EntryLayout from '../layouts/EntryLayout.astro';
+import { renderMarkdown } from '../lib/content/citations';
+import type { Entry } from '../lib/content/load';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { entryUrl, otherLang, pageUrl } from '../lib/i18n/routes';
+import { entryLinks, getSite } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  entry: Entry<'ingredients'>;
+}
+const { lang, entry } = Astro.props;
+const s = t(lang);
+const d = entry[lang].data;
+const meta = entry.meta;
+const site = getSite();
+---
+
+<EntryLayout
+  lang={lang}
+  section="ingredients"
+  title={d.title}
+  subtitle={`${s.ingredient.inci}: ${meta.inci}`}
+  summary={d.summary}
+  counterpartUrl={entryUrl('ingredients', meta.slug, otherLang(lang))}
+  sources={entry.sources}
+  lastReviewed={meta.lastReviewed}
+>
+  <Fragment slot="badges">
+    <AllergenBadge
+      lang={lang}
+      level={meta.allergenLevel}
+      euFragranceAllergen={meta.euFragranceAllergen}
+    />
+  </Fragment>
+
+  <Fragment slot="warnings">
+    {d.hazardousCombinations.length > 0 && (
+      <Warning title={s.hazardousCombinations}>
+        <ClaimList items={d.hazardousCombinations} sources={entry.sources} />
+      </Warning>
+    )}
+  </Fragment>
+
+  <section>
+    <h2>{s.ingredient.function}</h2>
+    <p>{d.function}</p>
+  </section>
+
+  <div class="goodbad">
+    {d.goodFor.length > 0 && (
+      <section class="card good">
+        <h2>{s.ingredient.goodFor}</h2>
+        <ul>
+          {d.goodFor.map((g) => (
+            <li>{g}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {d.badFor.length > 0 && (
+      <section class="card bad">
+        <h2>{s.ingredient.badFor}</h2>
+        <ClaimList items={d.badFor} sources={entry.sources} />
+      </section>
+    )}
+  </div>
+
+  <section>
+    <h2>{s.ingredient.allergens}</h2>
+    {d.allergenNotes.length > 0 ? (
+      <ClaimList items={d.allergenNotes} sources={entry.sources} />
+    ) : (
+      <p>{s.ingredient.level['none-known']}.</p>
+    )}
+    <MedicalDisclaimer lang={lang} />
+  </section>
+
+  {entry[lang].body && <Fragment set:html={renderMarkdown(entry[lang].body, entry.sources)} />}
+
+  <Fragment slot="aside">
+    <RelatedLinks
+      title={s.ingredient.products}
+      links={entryLinks('products', site.derived.ingredientProducts[entry.id], lang)}
+    />
+    <RelatedLinks
+      title={s.ingredient.fabricsDamaged}
+      links={entryLinks('fabrics', meta.fabricsDamaged, lang)}
+    />
+    {meta.allergenLevel !== 'none-known' && (
+      <RelatedLinks
+        title={s.allergens.title}
+        links={[{ label: s.allergens.seeAll, href: pageUrl('allergens', lang) }]}
+      />
+    )}
+  </Fragment>
+</EntryLayout>
+
+<style>
+  .goodbad {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-5) 0;
+  }
+  .card {
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+  .card h2 {
+    font-size: var(--size-h3);
+    margin-top: 0 !important;
+  }
+  .card :global(ul) {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .good {
+    background: var(--color-good);
+  }
+  .bad {
+    background: var(--color-bad);
+  }
+</style>

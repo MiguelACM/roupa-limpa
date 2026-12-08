@@ -1,0 +1,15 @@
+slug:
+  pt: temperatura-e-programa
+  en: temperature-and-cycle
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+order: 2
+fabrics:
+- algodao
+- la
+- poliester
+productTypes:
+- detergente-po

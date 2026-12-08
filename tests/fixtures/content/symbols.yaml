@@ -1,0 +1,7 @@
+status: { pt: approved, en: approved }
+lastReviewed: 2026-12-01
+symbols:
+  - id: wash-30
+    category: washing
+    description: { pt: Balde com 30, en: Tub with 30 }
+    meaning: { pt: Lavar até 30 °C, en: Wash at up to 30 °C }

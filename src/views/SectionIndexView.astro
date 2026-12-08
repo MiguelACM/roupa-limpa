@@ -1,0 +1,93 @@
+---
+/** Index page listing all published entries of a section (FR-003). */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content/schemas/common';
+import type { SectionName } from '../lib/content/load';
+import { t } from '../lib/i18n';
+import { entryUrl, otherLang, pageUrl, sectionUrl } from '../lib/i18n/routes';
+import { byTitle, entriesOf } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  section: SectionName;
+}
+const { lang, section } = Astro.props;
+const s = t(lang);
+const entries = [...entriesOf(section)].sort(
+  section === 'guides'
+    ? (a, b) => (a.meta as { order: number }).order - (b.meta as { order: number }).order
+    : byTitle(lang),
+);
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.nav[section]}
+  description={s.sectionIntro[section]}
+  counterpartUrl={sectionUrl(section, otherLang(lang))}
+  current={section}
+>
+  <div class={`wrap section-${section}`}>
+    <Breadcrumbs
+      items={[{ label: s.breadcrumbHome, href: pageUrl('home', lang) }, { label: s.nav[section] }]}
+      label={lang === 'pt' ? 'Localização' : 'Breadcrumb'}
+    />
+    <header class="intro">
+      <h1>{s.nav[section]}</h1>
+      <p>{s.sectionIntro[section]}</p>
+    </header>
+    <ul class="cards">
+      {entries.map((e) => (
+        <li>
+          <a href={entryUrl(section, e.meta.slug, lang)}>
+            <h2>{e[lang].data.title}</h2>
+            <p>{e[lang].data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    background: var(--section-color);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+  .intro p {
+    margin: 0;
+    font-size: var(--size-lg);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-5);
+  }
+  .cards a {
+    display: block;
+    height: 100%;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+    padding: var(--space-5);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .cards a:hover {
+    background: var(--section-color);
+  }
+  .cards h2 {
+    font-size: var(--size-h3);
+  }
+  .cards p {
+    margin: 0;
+  }
+</style>

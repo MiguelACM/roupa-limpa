@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { entriesOf } from '../../../lib/site';
+import GuideView from '../../../views/GuideView.astro';
+
+export const getStaticPaths = (() =>
+  entriesOf('guides').map((entry) => ({
+    params: { slug: entry.meta.slug.en },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<GuideView lang="en" entry={entry} />

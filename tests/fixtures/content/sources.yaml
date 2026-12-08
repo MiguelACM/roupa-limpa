@@ -1,0 +1,11 @@
+- id: src-a
+  title: Source A
+  publisher: Publisher A
+  date: 2025
+  url: https://example.org/a
+  accessed: 2026-12-01
+  language: en
+- id: src-b
+  title: Source B
+  publisher: Publisher B
+  date: 2024-05-01

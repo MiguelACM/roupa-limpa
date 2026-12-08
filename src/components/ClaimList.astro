@@ -1,0 +1,22 @@
+---
+import type { SensitiveClaim } from '../lib/content/schemas/common';
+import Citation from './Citation.astro';
+
+interface Props {
+  items: SensitiveClaim[];
+  /** The page's ordered source ids, for numbering. */
+  sources: string[];
+}
+const { items, sources } = Astro.props;
+---
+
+{items.length > 0 && (
+  <ul class="claims">
+    {items.map((item) => (
+      <li>
+        {item.text}
+        <Citation sources={sources} ids={item.sources} />
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,20 @@
+slug:
+  pt: detergente-em-po
+  en: powder-detergent
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+ingredients:
+- percarbonato-sodio
+- proteases
+- limoneno
+fabricsSuitable:
+- algodao
+- ganga
+- poliester
+fabricsUnsuitable:
+- la
+- seda
+alternatives: []

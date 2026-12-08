@@ -1,0 +1,76 @@
+---
+/**
+ * One bilingual "page not found" page (FR-021): PT-PT first, English below, each part with its
+ * own lang attribute. GitHub Pages serves it as 404.html for unknown paths (research R8).
+ */
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { t } from '../lib/i18n';
+import { pageUrl, sectionUrl } from '../lib/i18n/routes';
+
+const parts = [
+  { lang: 'pt', html: 'pt-PT' },
+  { lang: 'en', html: 'en-GB' },
+] as const;
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada · Page not found · Roupa Limpa</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap bar">
+        <Logo href={pageUrl('home', 'pt')} name="Roupa Limpa" />
+      </div>
+    </header>
+    <main id="content" class="wrap">
+      {parts.map(({ lang, html }) => {
+        const s = t(lang);
+        return (
+          <section lang={html} class="part">
+            <h1>{s.notFoundTitle}</h1>
+            <p>{s.notFound.text}</p>
+            <ul>
+              <li>
+                <a href={pageUrl('home', lang)}>{s.notFound.goHome}</a>
+              </li>
+              <li>
+                <a href={pageUrl('search', lang)}>{s.notFound.goSearch}</a>
+              </li>
+              {(['guides', 'fabrics', 'products', 'ingredients'] as const).map((sec) => (
+                <li>
+                  <a href={sectionUrl(sec, lang)}>{s.nav[sec]}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>
+
+<style>
+  .bar {
+    padding: var(--space-4) 0;
+  }
+  .part {
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: var(--space-5) var(--space-6);
+    margin: var(--space-5) 0;
+  }
+  .part:first-child {
+    background: var(--color-hero);
+  }
+  ul {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,14 @@
+slug:
+  pt: percarbonato-de-sodio
+  en: sodium-percarbonate
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+inci: Sodium Carbonate Peroxide
+euFragranceAllergen: false
+allergenLevel: irritant
+fabricsDamaged:
+- la
+- seda

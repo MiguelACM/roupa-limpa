@@ -1,0 +1,13 @@
+---
+import { citationHtml } from '../lib/content/citations';
+
+interface Props {
+  /** The page's ordered source ids. */
+  sources: string[];
+  /** Ids cited at this point. */
+  ids: string[];
+}
+const { sources, ids } = Astro.props;
+---
+
+<Fragment set:html={citationHtml(sources, ids)} />

@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { entriesOf } from '../../../lib/site';
+import FabricView from '../../../views/FabricView.astro';
+
+export const getStaticPaths = (() =>
+  entriesOf('fabrics').map((entry) => ({
+    params: { slug: entry.meta.slug.en },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+---
+
+<FabricView lang="en" entry={entry} />

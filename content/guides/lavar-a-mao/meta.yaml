@@ -1,0 +1,13 @@
+slug:
+  pt: lavar-a-mao
+  en: hand-washing
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+order: 5
+fabrics:
+- la
+- seda
+productTypes: []

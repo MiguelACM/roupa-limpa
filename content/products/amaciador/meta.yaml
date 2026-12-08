@@ -1,0 +1,16 @@
+slug:
+  pt: amaciador
+  en: fabric-softener
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+ingredients:
+- limoneno
+- linalol
+fabricsSuitable:
+- algodao
+- poliester
+fabricsUnsuitable: []
+alternatives: []

@@ -1,0 +1,14 @@
+slug:
+  pt: proteases
+  en: proteases
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+inci: Subtilisin
+euFragranceAllergen: false
+allergenLevel: allergen
+fabricsDamaged:
+- la
+- seda

@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { formatDate } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  date: string;
+}
+const { lang, date } = Astro.props;
+---
+
+<p class="reviewed">
+  {t(lang).lastReviewed}: <time datetime={date}>{formatDate(date, lang)}</time>
+</p>
+
+<style>
+  .reviewed {
+    font-size: var(--size-sm);
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+</style>

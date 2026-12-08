@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { otherLang } from '../lib/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  /** URL of this page in the other language (FR-028). */
+  href: string;
+}
+const { lang, href } = Astro.props;
+const target = otherLang(lang);
+---
+
+<a
+  class="lang-switch"
+  href={href}
+  hreflang={target === 'pt' ? 'pt-PT' : 'en-GB'}
+  lang={target === 'pt' ? 'pt-PT' : 'en-GB'}
+>
+  {t(lang).languageSwitch}
+  <span class="visually-hidden" lang={lang === 'pt' ? 'pt-PT' : 'en-GB'}>
+    ({t(lang).languageSwitchLabel})
+  </span>
+</a>
+
+<style>
+  .lang-switch {
+    font-weight: 800;
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 4px 14px;
+    text-decoration: none;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    white-space: nowrap;
+  }
+  .lang-switch:hover {
+    background: var(--color-guides);
+  }
+</style>

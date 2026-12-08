@@ -1,0 +1,56 @@
+/*
+ * Design tokens — direction C "Ilustrado".
+ * Change the look of the whole site here.
+ */
+:root {
+  /* Colours */
+  --color-bg: #fffdf7;
+  --color-surface: #ffffff;
+  --color-ink: #1d1b3a;
+  --color-muted: #4b5563;
+  --color-link: #4338ca;
+  --color-hero: #c7d2fe;
+  --color-guides: #fde68a;
+  --color-fabrics: #bbf7d0;
+  --color-products: #fecaca;
+  --color-ingredients: #bae6fd;
+  --color-neutral: #e5e7eb;
+  --color-stitch: #94a3b8;
+  --color-danger-bg: #fecaca;
+  --color-danger-sign: #dc2626;
+  --color-good: #bbf7d0;
+  --color-bad: #fde68a;
+  --color-focus: #4338ca;
+
+  /* Shape */
+  --border: 3px solid var(--color-ink);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --shadow: 6px 6px 0 var(--color-ink);
+  --shadow-lg: 8px 8px 0 var(--color-ink);
+
+  /* Type */
+  --font-text: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --weight-display: 900;
+  --size-base: 1rem;
+  --size-sm: 0.875rem;
+  --size-lg: 1.125rem;
+  --size-h3: 1.25rem;
+  --size-h2: 1.5rem;
+  --size-h1: clamp(2rem, 1.4rem + 3vw, 3.4rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --page-max: 1100px;
+  --page-pad: clamp(0.875rem, 3vw, 1.5rem);
+}

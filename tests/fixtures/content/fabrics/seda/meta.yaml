@@ -1,0 +1,6 @@
+slug: { pt: seda, en: silk }
+status: { pt: approved, en: draft }
+version: 1
+lastReviewed: 2026-12-01
+washTemperatureMaxC: 30
+careSymbols: [wash-30]

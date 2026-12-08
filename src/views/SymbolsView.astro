@@ -1,0 +1,116 @@
+---
+/** Care-label symbols guide (US5, FR-004): grouped by category, one anchor per symbol. */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LastReviewed from '../components/LastReviewed.astro';
+import SymbolCard from '../components/SymbolCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { otherLang, pageUrl } from '../lib/i18n/routes';
+import { getSite } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const site = getSite();
+const categories = ['washing', 'bleaching', 'drying', 'ironing', 'professional'] as const;
+const used = categories.filter((c) => site.symbols.symbols.some((sym) => sym.category === c));
+const GINETEX_URL = 'https://www.ginetex.net/';
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.symbols.title}
+  description={s.symbols.intro}
+  counterpartUrl={pageUrl('symbols', otherLang(lang))}
+  current="symbols"
+>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[{ label: s.breadcrumbHome, href: pageUrl('home', lang) }, { label: s.symbols.title }]}
+      label={lang === 'pt' ? 'Localização' : 'Breadcrumb'}
+    />
+    <header class="intro">
+      <h1>{s.symbols.title}</h1>
+      <p>{s.symbols.intro}</p>
+      <p>
+        <a href={GINETEX_URL} hreflang="en">
+          {s.symbols.official}
+        </a>
+      </p>
+    </header>
+    <nav class="jump" aria-label={lang === 'pt' ? 'Categorias' : 'Categories'}>
+      <ul>
+        {used.map((c) => (
+          <li>
+            <a href={`#categoria-${c}`}>{s.symbols.categories[c]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {categories.map((c) => {
+      const items = site.symbols.symbols.filter((sym) => sym.category === c);
+      return (
+        items.length > 0 && (
+          <section id={`categoria-${c}`} class="category">
+            <h2>{s.symbols.categories[c]}</h2>
+            <ul class="grid">
+              {items.map((sym) => (
+                <SymbolCard
+                  lang={lang}
+                  symbol={sym}
+                  fabricIds={site.derived.symbolFabrics[sym.id] ?? []}
+                />
+              ))}
+            </ul>
+          </section>
+        )
+      );
+    })}
+    <LastReviewed lang={lang} date={site.symbols.lastReviewed} />
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    background: var(--color-hero);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-5);
+  }
+  .intro p {
+    margin: 0 0 var(--space-2);
+  }
+  .jump ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .jump a {
+    display: inline-block;
+    border: var(--border);
+    border-radius: 999px;
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-surface);
+    font-weight: 700;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .category {
+    margin-top: var(--space-6);
+    scroll-margin-top: var(--space-5);
+  }
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-4);
+  }
+</style>

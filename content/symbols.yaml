@@ -1,0 +1,318 @@
+# Care-label symbols (ISO 3758:2023), described in words. The symbols are GINETEX trademarks (research R7).
+status:
+  pt: approved
+  en: approved
+lastReviewed: '2026-12-06'
+symbols:
+- id: wash-95
+  category: washing
+  description:
+    pt: Tina com o número 95
+    en: Tub with the number 95
+  meaning:
+    pt: Lavar à máquina até 95 °C, programa normal
+    en: Machine wash up to 95 °C, normal cycle
+- id: wash-70
+  category: washing
+  description:
+    pt: Tina com o número 70
+    en: Tub with the number 70
+  meaning:
+    pt: Lavar à máquina até 70 °C, programa normal
+    en: Machine wash up to 70 °C, normal cycle
+- id: wash-60
+  category: washing
+  description:
+    pt: Tina com o número 60
+    en: Tub with the number 60
+  meaning:
+    pt: Lavar à máquina até 60 °C, programa normal
+    en: Machine wash up to 60 °C, normal cycle
+- id: wash-50
+  category: washing
+  description:
+    pt: Tina com o número 50
+    en: Tub with the number 50
+  meaning:
+    pt: Lavar à máquina até 50 °C, programa normal
+    en: Machine wash up to 50 °C, normal cycle
+- id: wash-40
+  category: washing
+  description:
+    pt: Tina com o número 40
+    en: Tub with the number 40
+  meaning:
+    pt: Lavar à máquina até 40 °C, programa normal
+    en: Machine wash up to 40 °C, normal cycle
+- id: wash-30
+  category: washing
+  description:
+    pt: Tina com o número 30
+    en: Tub with the number 30
+  meaning:
+    pt: Lavar à máquina até 30 °C, programa normal
+    en: Machine wash up to 30 °C, normal cycle
+- id: wash-60-mild
+  category: washing
+  description:
+    pt: Tina com o número 60 e uma barra por baixo
+    en: Tub with the number 60 and one bar underneath
+  meaning:
+    pt: Lavar até 60 °C, programa suave (menos agitação e centrifugação)
+    en: Wash up to 60 °C, mild cycle (less agitation and spinning)
+- id: wash-50-mild
+  category: washing
+  description:
+    pt: Tina com o número 50 e uma barra por baixo
+    en: Tub with the number 50 and one bar underneath
+  meaning:
+    pt: Lavar até 50 °C, programa suave (menos agitação e centrifugação)
+    en: Wash up to 50 °C, mild cycle (less agitation and spinning)
+- id: wash-40-mild
+  category: washing
+  description:
+    pt: Tina com o número 40 e uma barra por baixo
+    en: Tub with the number 40 and one bar underneath
+  meaning:
+    pt: Lavar até 40 °C, programa suave (menos agitação e centrifugação)
+    en: Wash up to 40 °C, mild cycle (less agitation and spinning)
+- id: wash-30-mild
+  category: washing
+  description:
+    pt: Tina com o número 30 e uma barra por baixo
+    en: Tub with the number 30 and one bar underneath
+  meaning:
+    pt: Lavar até 30 °C, programa suave (menos agitação e centrifugação)
+    en: Wash up to 30 °C, mild cycle (less agitation and spinning)
+- id: wash-40-very-mild
+  category: washing
+  description:
+    pt: Tina com o número 40 e duas barras por baixo
+    en: Tub with the number 40 and two bars underneath
+  meaning:
+    pt: Lavar até 40 °C, programa muito suave (lã, delicados)
+    en: Wash up to 40 °C, very mild cycle (wool, delicates)
+- id: wash-30-very-mild
+  category: washing
+  description:
+    pt: Tina com o número 30 e duas barras por baixo
+    en: Tub with the number 30 and two bars underneath
+  meaning:
+    pt: Lavar até 30 °C, programa muito suave (lã, delicados)
+    en: Wash up to 30 °C, very mild cycle (wool, delicates)
+- id: hand-wash
+  category: washing
+  description:
+    pt: Tina com uma mão
+    en: Tub with a hand in it
+  meaning:
+    pt: Lavar só à mão, até 40 °C
+    en: Hand wash only, up to 40 °C
+- id: do-not-wash
+  category: washing
+  description:
+    pt: Tina riscada com uma cruz
+    en: Tub crossed out
+  meaning:
+    pt: Não lavar
+    en: Do not wash
+- id: bleach-any
+  category: bleaching
+  description:
+    pt: Triângulo vazio
+    en: Empty triangle
+  meaning:
+    pt: Pode usar qualquer branqueador (com ou sem cloro)
+    en: Any bleach allowed (chlorine or non-chlorine)
+- id: bleach-oxygen-only
+  category: bleaching
+  description:
+    pt: Triângulo com duas riscas oblíquas
+    en: Triangle with two diagonal lines
+  meaning:
+    pt: Só branqueador sem cloro (de oxigénio)
+    en: Non-chlorine (oxygen) bleach only
+- id: do-not-bleach
+  category: bleaching
+  description:
+    pt: Triângulo cheio riscado com uma cruz
+    en: Filled triangle crossed out
+  meaning:
+    pt: Não usar branqueador
+    en: Do not bleach
+- id: tumble-dry-normal
+  category: drying
+  description:
+    pt: Quadrado com um círculo e dois pontos
+    en: Square with a circle and two dots
+  meaning:
+    pt: Pode ir à máquina de secar, temperatura normal
+    en: Tumble dry, normal heat
+- id: tumble-dry-low
+  category: drying
+  description:
+    pt: Quadrado com um círculo e um ponto
+    en: Square with a circle and one dot
+  meaning:
+    pt: Pode ir à máquina de secar, temperatura baixa
+    en: Tumble dry, low heat
+- id: do-not-tumble-dry
+  category: drying
+  description:
+    pt: Quadrado com um círculo, riscado com uma cruz
+    en: Square with a circle, crossed out
+  meaning:
+    pt: Não secar na máquina de secar
+    en: Do not tumble dry
+- id: line-dry
+  category: drying
+  description:
+    pt: Quadrado com uma linha vertical
+    en: Square with one vertical line
+  meaning:
+    pt: Secar pendurado no estendal
+    en: Line dry
+- id: drip-line-dry
+  category: drying
+  description:
+    pt: Quadrado com duas linhas verticais
+    en: Square with two vertical lines
+  meaning:
+    pt: Pendurar a escorrer, sem centrifugar nem torcer
+    en: Drip dry on a line, without spinning or wringing
+- id: flat-dry
+  category: drying
+  description:
+    pt: Quadrado com uma linha horizontal
+    en: Square with one horizontal line
+  meaning:
+    pt: Secar estendido na horizontal
+    en: Dry flat
+- id: drip-flat-dry
+  category: drying
+  description:
+    pt: Quadrado com duas linhas horizontais
+    en: Square with two horizontal lines
+  meaning:
+    pt: Secar na horizontal a escorrer, sem centrifugar nem torcer
+    en: Drip dry flat, without spinning or wringing
+- id: line-dry-shade
+  category: drying
+  description:
+    pt: Quadrado com uma linha vertical e duas riscas oblíquas no canto superior esquerdo
+    en: Square with one vertical line and two diagonal lines in the top left corner
+  meaning:
+    pt: Secar pendurado, à sombra
+    en: Line dry in the shade
+- id: flat-dry-shade
+  category: drying
+  description:
+    pt: Quadrado com uma linha horizontal e duas riscas oblíquas no canto superior esquerdo
+    en: Square with one horizontal line and two diagonal lines in the top left corner
+  meaning:
+    pt: Secar na horizontal, à sombra
+    en: Dry flat in the shade
+- id: iron-200
+  category: ironing
+  description:
+    pt: Ferro com três pontos
+    en: Iron with three dots
+  meaning:
+    pt: Engomar a temperatura alta (até 200 °C)
+    en: Iron at high heat (up to 200 °C)
+- id: iron-150
+  category: ironing
+  description:
+    pt: Ferro com dois pontos
+    en: Iron with two dots
+  meaning:
+    pt: Engomar a temperatura média (até 150 °C)
+    en: Iron at medium heat (up to 150 °C)
+- id: iron-110
+  category: ironing
+  description:
+    pt: Ferro com um ponto
+    en: Iron with one dot
+  meaning:
+    pt: Engomar a temperatura baixa (até 110 °C), sem vapor
+    en: Iron at low heat (up to 110 °C), without steam
+- id: do-not-iron
+  category: ironing
+  description:
+    pt: Ferro riscado com uma cruz
+    en: Iron crossed out
+  meaning:
+    pt: Não engomar
+    en: Do not iron
+- id: dry-clean-p
+  category: professional
+  description:
+    pt: Círculo com a letra P
+    en: Circle with the letter P
+  meaning:
+    pt: Limpeza a seco profissional com solventes habituais
+    en: Professional dry cleaning with common solvents
+- id: dry-clean-p-mild
+  category: professional
+  description:
+    pt: Círculo com a letra P e uma barra por baixo
+    en: Circle with the letter P and a bar underneath
+  meaning:
+    pt: Limpeza a seco profissional, processo suave
+    en: Professional dry cleaning, mild process
+- id: dry-clean-f
+  category: professional
+  description:
+    pt: Círculo com a letra F
+    en: Circle with the letter F
+  meaning:
+    pt: Limpeza a seco profissional só com solventes de hidrocarbonetos
+    en: Professional dry cleaning with hydrocarbon solvents only
+- id: dry-clean-f-mild
+  category: professional
+  description:
+    pt: Círculo com a letra F e uma barra por baixo
+    en: Circle with the letter F and a bar underneath
+  meaning:
+    pt: Limpeza a seco com hidrocarbonetos, processo suave
+    en: Dry cleaning with hydrocarbons, mild process
+- id: do-not-dry-clean
+  category: professional
+  description:
+    pt: Círculo riscado com uma cruz
+    en: Circle crossed out
+  meaning:
+    pt: Não limpar a seco
+    en: Do not dry clean
+- id: wet-clean-w
+  category: professional
+  description:
+    pt: Círculo com a letra W
+    en: Circle with the letter W
+  meaning:
+    pt: Limpeza a húmido profissional
+    en: Professional wet cleaning
+- id: wet-clean-w-mild
+  category: professional
+  description:
+    pt: Círculo com a letra W e uma barra por baixo
+    en: Circle with the letter W and a bar underneath
+  meaning:
+    pt: Limpeza a húmido profissional, processo suave
+    en: Professional wet cleaning, mild process
+- id: wet-clean-w-very-mild
+  category: professional
+  description:
+    pt: Círculo com a letra W e duas barras por baixo
+    en: Circle with the letter W and two bars underneath
+  meaning:
+    pt: Limpeza a húmido profissional, processo muito suave
+    en: Professional wet cleaning, very mild process
+- id: do-not-wet-clean
+  category: professional
+  description:
+    pt: Círculo com W, riscado com uma cruz
+    en: Circle with W, crossed out
+  meaning:
+    pt: Não fazer limpeza a húmido profissional
+    en: Do not wet clean

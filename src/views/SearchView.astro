@@ -1,0 +1,128 @@
+---
+/** Search page (US7): ranked, accent-insensitive results from the language's index (R6). */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { otherLang, pageUrl, withBase } from '../lib/i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.searchPage.title}
+  counterpartUrl={pageUrl('search', otherLang(lang))}
+  current="search"
+>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[
+        { label: s.breadcrumbHome, href: pageUrl('home', lang) },
+        { label: s.searchPage.title },
+      ]}
+      label={lang === 'pt' ? 'Localização' : 'Breadcrumb'}
+    />
+    <div
+      class="search-page"
+      data-index={withBase(`search-index.${lang}.json`)}
+      data-no-results={s.search.noResults}
+      data-results={s.searchPage.results}
+      data-sections={JSON.stringify(s.searchPage.sections)}
+    >
+      <h1>{s.searchPage.title}</h1>
+      <form role="search" action={pageUrl('search', lang)} method="get">
+        <label for="q" class="visually-hidden">
+          {s.searchPage.label}
+        </label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          placeholder={s.search.placeholder}
+          autocomplete="off"
+        />
+        <button type="submit">{s.home.searchButton}</button>
+      </form>
+      <noscript>
+        <p>{s.searchPage.needsJs}</p>
+      </noscript>
+      <p class="status" role="status" aria-live="polite"></p>
+      <ol class="results"></ol>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initSearch } from '../scripts/search';
+  const root = document.querySelector<HTMLElement>('.search-page');
+  if (root) void initSearch(root);
+</script>
+
+<style>
+  form {
+    display: flex;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 5px;
+    max-width: 640px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 10px 16px;
+    font: var(--size-base) var(--font-text);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink);
+  }
+  button {
+    border: 0;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    border-radius: var(--radius-pill);
+    padding: 0 20px;
+    font: 800 var(--size-base) var(--font-text);
+    cursor: pointer;
+  }
+  .status {
+    font-weight: 700;
+    margin-top: var(--space-4);
+  }
+  .results {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    max-width: 760px;
+  }
+  .results :global(li) {
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+  }
+  .results :global(a) {
+    font-weight: 800;
+    font-size: var(--size-lg);
+  }
+  .results :global(p) {
+    margin: var(--space-1) 0 0;
+  }
+  .results :global(.tag) {
+    display: inline-block;
+    background: var(--section-color);
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    padding: 0 var(--space-2);
+    font-size: var(--size-sm);
+    font-weight: 700;
+    margin-right: var(--space-2);
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+/**
+ * Allergen level badge (FR-013): data-model.md Ingredient.allergenLevel and
+ * Ingredient.euFragranceAllergen. Text plus icon, never colour alone; "none-known" is shown.
+ */
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  level: 'none-known' | 'irritant' | 'allergen' | 'allergen-and-irritant';
+  euFragranceAllergen: boolean;
+}
+const { lang, level, euFragranceAllergen } = Astro.props;
+const s = t(lang).ingredient;
+const icon = level === 'none-known' ? '✓' : '!';
+---
+
+<span class:list={['pill', 'allergen', level === 'none-known' ? 'ok' : 'bad']}>
+  <span class="icon" aria-hidden="true">
+    {icon}
+  </span>
+  {s.level[level]}
+</span>
+{euFragranceAllergen && (
+  <span class="pill allergen bad">
+    <span class="icon" aria-hidden="true">
+      !
+    </span>
+    {s.euFragrance}
+  </span>
+)}
+
+<style>
+  .allergen {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .ok {
+    background: var(--color-good);
+  }
+  .bad {
+    background: var(--color-bad);
+  }
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    font-size: 0.8em;
+    font-weight: 900;
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import type { Lang } from '../lib/content/schemas/common';
+import { htmlLang, t } from '../lib/i18n';
+import { otherLang, pageUrl } from '../lib/i18n/routes';
+import { isPageAvailable } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** URL of this page in the other language (FR-028, hreflang). */
+  counterpartUrl: string;
+  current?: string;
+}
+const { lang, title, description, counterpartUrl, current } = Astro.props;
+const s = t(lang);
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const alternate = new URL(counterpartUrl, site).href;
+const other = otherLang(lang);
+const fullTitle = title === s.siteName ? title : `${title} · ${s.siteName}`;
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={htmlLang[lang]} href={canonical} />
+    <link rel="alternate" hreflang={htmlLang[other]} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'pt' ? canonical : alternate} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">
+      {s.skipToContent}
+    </a>
+    <Header lang={lang} counterpartUrl={counterpartUrl} current={current} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          {s.siteName}
+          {' · '}
+          {lang === 'pt' ? 'Sem marcas, sem publicidade paga' : 'No brands, no paid advertising'}
+          {isPageAvailable('about') && (
+            <>
+              {' · '}
+              <a href={pageUrl('about', lang)}>{s.nav.about}</a>
+            </>
+          )}
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    display: block;
+    flex: 1;
+  }
+  main:focus {
+    outline: none;
+  }
+  .site-footer {
+    background: var(--color-ink);
+    color: var(--color-bg);
+    margin-top: var(--space-7);
+    padding: var(--space-5) 0;
+    font-weight: 600;
+  }
+  .site-footer a {
+    color: var(--color-guides);
+  }
+</style>

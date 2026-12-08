@@ -1,0 +1,193 @@
+---
+import WashingMachine from '../components/WashingMachine.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { otherLang, pageUrl, sectionUrl } from '../lib/i18n/routes';
+import { findPage, isPageAvailable } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const sections = ['guides', 'fabrics', 'products', 'ingredients'] as const;
+// Home text comes from content/pages/home once approved (FR-020); interface text until then.
+const home = findPage('home');
+const title = home?.[lang].data.title ?? s.home.title;
+const intro = home?.[lang].data.summary ?? s.home.intro;
+const strip = (['symbols', 'allergies'] as const).filter((k) => isPageAvailable(k));
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.siteName}
+  description={intro}
+  counterpartUrl={pageUrl('home', otherLang(lang))}
+>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>{title}</h1>
+        <p class="intro">{intro}</p>
+        <form class="search" role="search" action={pageUrl('search', lang)} method="get">
+          <label class="visually-hidden" for="home-q">
+            {s.nav.search}
+          </label>
+          <input id="home-q" name="q" type="search" placeholder={s.search.placeholder} />
+          <button type="submit">{s.home.searchButton}</button>
+        </form>
+      </div>
+      <WashingMachine />
+    </section>
+
+    <ul class="blocks">
+      {sections.map((section) => (
+        <li class={`block section-${section}`}>
+          <a href={sectionUrl(section, lang)}>
+            <h2>{s.nav[section]}</h2>
+            <p>{s.home.blurbs[section]}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {strip.length > 0 && (
+      <ul class="strip">
+        {strip.map((k) => (
+          <li>
+            <a href={pageUrl(k, lang)}>
+              <h2>{s.nav[k]}</h2>
+              <p>{s.home.blurbs[k]}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    margin-top: var(--space-2);
+    background: var(--color-hero);
+    border: var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-7) var(--space-7);
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .intro {
+    font-size: var(--size-lg);
+    margin: 0 0 var(--space-5);
+  }
+  .search {
+    display: flex;
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-pill);
+    padding: 5px;
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 10px 16px;
+    font: var(--size-base) var(--font-text);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .search button {
+    border: 0;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    border-radius: var(--radius-pill);
+    padding: 0 20px;
+    font: 800 var(--size-base) var(--font-text);
+    cursor: pointer;
+  }
+  .blocks,
+  .strip {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .blocks {
+    grid-template-columns: repeat(4, 1fr);
+    margin: var(--space-6) 0;
+  }
+  .block a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    height: 100%;
+    background: var(--section-color);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: var(--space-5);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: transform 0.1s;
+  }
+  .block a:hover {
+    transform: translate(-2px, -2px);
+  }
+  .block h2 {
+    font-size: var(--size-h2);
+  }
+  .block p,
+  .strip p {
+    margin: 0;
+    font-weight: 500;
+  }
+  .strip {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin: 0;
+  }
+  .strip a {
+    display: block;
+    border: 3px dashed var(--color-ink);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    color: var(--color-ink);
+    text-decoration: none;
+    height: 100%;
+  }
+  .strip a:hover {
+    background: var(--color-surface);
+  }
+  .strip h2 {
+    font-size: var(--size-h3);
+  }
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-6) var(--space-5);
+      border-radius: var(--radius-lg);
+    }
+    .hero :global(.machine) {
+      max-height: 150px;
+    }
+    .blocks {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+    .block a {
+      min-height: 140px;
+      padding: var(--space-4);
+    }
+    .block h2 {
+      font-size: var(--size-h3);
+    }
+    .strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

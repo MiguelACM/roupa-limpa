@@ -1,0 +1,18 @@
+slug:
+  pt: branqueador-de-oxigenio
+  en: oxygen-bleach
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+ingredients:
+- percarbonato-sodio
+fabricsSuitable:
+- algodao
+- ganga
+- poliester
+fabricsUnsuitable:
+- la
+- seda
+alternatives: []

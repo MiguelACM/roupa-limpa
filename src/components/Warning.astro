@@ -1,0 +1,55 @@
+---
+/**
+ * Prominent warning (FR-011): STOP sign + heading text, so it never relies on colour alone.
+ * Items are rendered by the caller in the default slot (usually a list with citations).
+ */
+interface Props {
+  title: string;
+  /** Text inside the sign, e.g. "STOP". */
+  sign?: string;
+}
+const { title, sign = 'STOP' } = Astro.props;
+---
+
+<section class="warning" role="note" aria-label={title}>
+  <span class="sign" aria-hidden="true">
+    {sign}
+  </span>
+  <div>
+    <h2>{title}</h2>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .warning {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: start;
+    background: var(--color-danger-bg);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin: var(--space-5) 0;
+  }
+  .sign {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: var(--color-danger-sign);
+    color: #fff;
+    font: 900 0.8rem var(--font-text);
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  }
+  h2 {
+    font-size: var(--size-h3);
+    margin: 0 0 var(--space-1);
+  }
+  .warning :global(ul) {
+    margin: 0;
+    padding-left: 1.25em;
+    font-weight: 600;
+  }
+</style>

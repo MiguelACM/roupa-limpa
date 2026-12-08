@@ -1,0 +1,67 @@
+---
+import type { Lang } from '../lib/content/schemas/common';
+import type { Source } from '../lib/content/schemas/source';
+import { t } from '../lib/i18n';
+import { formatDate } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  sources: Source[];
+}
+const { lang, sources } = Astro.props;
+const s = t(lang);
+const languageNames: Record<string, Record<Lang, string>> = {
+  en: { pt: 'inglês', en: 'English' },
+  pt: { pt: 'português', en: 'Portuguese' },
+  fr: { pt: 'francês', en: 'French' },
+  es: { pt: 'espanhol', en: 'Spanish' },
+  de: { pt: 'alemão', en: 'German' },
+};
+const fmt = (d: string | number) =>
+  typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? formatDate(d, lang) : String(d);
+---
+
+{sources.length > 0 && (
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">{s.sources}</h2>
+    <ol>
+      {sources.map((src, i) => (
+        <li id={`fonte-${i + 1}`}>
+          {src.publisher},{' '}
+          {src.url ? (
+            <a href={src.url}>
+              <cite>{src.title}</cite>
+            </a>
+          ) : (
+            <cite>{src.title}</cite>
+          )}
+          , {fmt(src.date)}
+          {src.accessed && `, ${s.accessed} ${formatDate(src.accessed, lang)}`}
+          {src.language &&
+            src.language !== lang &&
+            ` (${s.sourceLanguage} ${languageNames[src.language]?.[lang] ?? src.language})`}
+          .
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style>
+  .sources {
+    font-size: var(--size-sm);
+    margin-top: var(--space-6);
+  }
+  .sources h2 {
+    font-size: var(--size-h3);
+  }
+  .sources ol {
+    padding-left: 1.5em;
+  }
+  .sources li {
+    margin-bottom: var(--space-2);
+  }
+  .sources li:target {
+    background: var(--color-guides);
+  }
+</style>

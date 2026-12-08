@@ -1,0 +1,6 @@
+slug: { pt: lixivia, en: chlorine-bleach }
+status: { pt: approved, en: approved }
+version: 1
+lastReviewed: 2026-12-01
+ingredients: [hipoclorito-sodio]
+fabricsUnsuitable: [la, seda]

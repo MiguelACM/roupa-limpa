@@ -1,0 +1,111 @@
+---
+/** Product type entry page (US3). Fields: data-model.md ProductType. */
+import ClaimList from '../components/ClaimList.astro';
+import MedicalDisclaimer from '../components/MedicalDisclaimer.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Warning from '../components/Warning.astro';
+import EntryLayout from '../layouts/EntryLayout.astro';
+import { renderMarkdown } from '../lib/content/citations';
+import type { Entry } from '../lib/content/load';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { entryUrl, otherLang } from '../lib/i18n/routes';
+import { entryLinks } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  entry: Entry<'products'>;
+}
+const { lang, entry } = Astro.props;
+const s = t(lang);
+const d = entry[lang].data;
+const meta = entry.meta;
+---
+
+<EntryLayout
+  lang={lang}
+  section="products"
+  title={d.title}
+  summary={d.summary}
+  counterpartUrl={entryUrl('products', meta.slug, otherLang(lang))}
+  sources={entry.sources}
+  lastReviewed={meta.lastReviewed}
+>
+  <Fragment slot="warnings">
+    {d.hazardousCombinations.length > 0 && (
+      <Warning title={s.hazardousCombinations}>
+        <ClaimList items={d.hazardousCombinations} sources={entry.sources} />
+      </Warning>
+    )}
+  </Fragment>
+
+  <section>
+    <h2>{s.product.purpose}</h2>
+    <p>{d.purpose}</p>
+  </section>
+
+  {d.howToUse.length > 0 && (
+    <section>
+      <h2>{s.product.howToUse}</h2>
+      <ol>
+        {d.howToUse.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {d.warnings.length > 0 && (
+    <section class="box">
+      <h2>{s.product.warnings}</h2>
+      <ClaimList items={d.warnings} sources={entry.sources} />
+    </section>
+  )}
+
+  {d.allergyNotes.length > 0 && (
+    <section>
+      <h2>{s.product.allergyNotes}</h2>
+      <ClaimList items={d.allergyNotes} sources={entry.sources} />
+      <MedicalDisclaimer lang={lang} />
+    </section>
+  )}
+
+  {entry[lang].body && <Fragment set:html={renderMarkdown(entry[lang].body, entry.sources)} />}
+
+  <Fragment slot="aside">
+    <RelatedLinks
+      title={s.product.ingredients}
+      links={entryLinks('ingredients', meta.ingredients, lang)}
+    />
+    <RelatedLinks
+      title={s.product.fabricsSuitable}
+      links={entryLinks('fabrics', meta.fabricsSuitable, lang)}
+    />
+    <RelatedLinks
+      title={s.product.fabricsUnsuitable}
+      links={entryLinks('fabrics', meta.fabricsUnsuitable, lang)}
+    />
+    <RelatedLinks
+      title={s.product.alternatives}
+      links={entryLinks('products', meta.alternatives, lang)}
+    />
+  </Fragment>
+</EntryLayout>
+
+<style>
+  .box {
+    background: var(--color-bad);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    margin: var(--space-5) 0;
+  }
+  .box h2 {
+    margin-top: 0 !important;
+    font-size: var(--size-h3);
+  }
+  .box :global(ul) {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

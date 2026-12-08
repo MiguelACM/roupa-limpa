@@ -1,0 +1,29 @@
+---
+/**
+ * Standalone pages that exist only once approved in both languages (FR-015): care symbols
+ * guide, allergies, about. Unpublished ones are not generated and their links are hidden.
+ */
+import type { GetStaticPaths } from 'astro';
+import { findPage, getSite } from '../../lib/site';
+import ContentPageView from '../../views/ContentPageView.astro';
+import SymbolsView from '../../views/SymbolsView.astro';
+
+export const getStaticPaths = (() => {
+  const paths = [];
+  if (getSite().symbolsPublished)
+    paths.push({ params: { page: 'symbols' }, props: { key: 'symbols' } });
+  if (findPage('alergias'))
+    paths.push({ params: { page: 'allergies' }, props: { key: 'allergies' } });
+  if (findPage('sobre')) paths.push({ params: { page: 'about' }, props: { key: 'about' } });
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { key } = Astro.props as { key: 'symbols' | 'allergies' | 'about' };
+const page = key === 'symbols' ? undefined : findPage(key === 'allergies' ? 'alergias' : 'sobre');
+---
+
+{key === 'symbols' ? (
+  <SymbolsView lang="en" />
+) : (
+  page && <ContentPageView lang="en" page={page} key={key} />
+)}

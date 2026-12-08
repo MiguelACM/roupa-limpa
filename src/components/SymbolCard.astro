@@ -1,0 +1,66 @@
+---
+/**
+ * One care-label symbol (US5): description and meaning in words; image only when
+ * showSymbolImages is on (research R7); fabrics that usually carry it (FR-007).
+ */
+import { showSymbolImages } from '../lib/config';
+import type { Lang } from '../lib/content/schemas/common';
+import type { CareSymbol } from '../lib/content/schemas/symbol';
+import { t } from '../lib/i18n';
+import { withBase } from '../lib/i18n/routes';
+import { entryLinks } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  symbol: CareSymbol;
+  fabricIds: string[];
+}
+const { lang, symbol, fabricIds } = Astro.props;
+const s = t(lang).symbols;
+const fabrics = entryLinks('fabrics', fabricIds, lang);
+---
+
+<li class="symbol" id={`simbolo-${symbol.id}`}>
+  {showSymbolImages && symbol.image && (
+    <img src={withBase(symbol.image)} alt={symbol.description[lang]} width="64" height="64" />
+  )}
+  <h3>{symbol.meaning[lang]}</h3>
+  <p class="looks">
+    <span class="label">{s.looksLike}:</span> {symbol.description[lang]}
+  </p>
+  {fabrics.length > 0 && (
+    <p class="usual">
+      <span class="label">{s.usualOn}:</span>{' '}
+      {fabrics.map((f, i) => (
+        <>
+          {i > 0 && ', '}
+          <a href={f.href}>{f.label}</a>
+        </>
+      ))}
+    </p>
+  )}
+</li>
+
+<style>
+  .symbol {
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    scroll-margin-top: var(--space-5);
+  }
+  .symbol:target {
+    box-shadow: var(--shadow);
+    background: var(--color-hero);
+  }
+  h3 {
+    font-size: var(--size-base);
+    margin: 0 0 var(--space-2);
+  }
+  p {
+    margin: 0 0 var(--space-1);
+  }
+  .label {
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,13 @@
+slug:
+  pt: dosear-o-detergente
+  en: dosing-detergent
+status:
+  pt: approved
+  en: approved
+version: 1
+lastReviewed: '2026-12-06'
+order: 3
+fabrics: []
+productTypes:
+- detergente-liquido
+- detergente-po

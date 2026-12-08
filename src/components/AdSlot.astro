@@ -1,0 +1,23 @@
+---
+/**
+ * Reserved area for a future, clearly labelled ad or affiliate box (FR-026, research R11,
+ * constitution VI). Disabled in v1: renders nothing. Enabling it requires a constitution
+ * amendment.
+ */
+import type { Lang } from '../lib/content/schemas/common';
+import { ADS_ENABLED } from '../lib/config';
+import { t } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  placement: 'below-content' | 'sidebar';
+}
+const { lang, placement } = Astro.props;
+---
+
+{ADS_ENABLED && (
+  <aside class={`ad-slot ${placement}`} aria-label={t(lang).advertisement}>
+    <p class="ad-label">{t(lang).advertisement}</p>
+    <slot />
+  </aside>
+)}

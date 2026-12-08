@@ -1,0 +1,171 @@
+---
+/** Fabric entry page (US1). Fields: data-model.md Fabric. */
+import ClaimList from '../components/ClaimList.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import EntryLayout from '../layouts/EntryLayout.astro';
+import type { Entry } from '../lib/content/load';
+import { renderMarkdown } from '../lib/content/citations';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { entryUrl, otherLang, pageUrl } from '../lib/i18n/routes';
+import { entryLinks, getSite } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  entry: Entry<'fabrics'>;
+}
+const { lang, entry } = Astro.props;
+const s = t(lang);
+const site = getSite();
+const d = entry[lang].data;
+const meta = entry.meta;
+
+const links = (section: 'products' | 'ingredients' | 'guides', ids?: string[]) =>
+  entryLinks(section, ids, lang);
+
+const symbols = meta.careSymbols
+  .map((id) => site.symbols.symbols.find((sym) => sym.id === id))
+  .filter((sym) => sym !== undefined);
+const symbolsHref = pageUrl('symbols', lang);
+---
+
+<EntryLayout
+  lang={lang}
+  section="fabrics"
+  title={d.title}
+  summary={d.summary}
+  counterpartUrl={entryUrl('fabrics', meta.slug, otherLang(lang))}
+  sources={entry.sources}
+  lastReviewed={meta.lastReviewed}
+>
+  <Fragment slot="badges">
+    <span class="pill temp">
+      {s.fabric.maxTemp.replace('{n}', String(meta.washTemperatureMaxC))}
+    </span>
+  </Fragment>
+
+  <section>
+    <h2>{s.fabric.characteristics}</h2>
+    <p>{d.characteristics}</p>
+  </section>
+
+  <div class="care">
+    <section class="care-card">
+      <h2>{s.fabric.washing}</h2>
+      <p>{d.washing}</p>
+    </section>
+    <section class="care-card">
+      <h2>{s.fabric.drying}</h2>
+      <p>{d.drying}</p>
+    </section>
+    <section class="care-card">
+      <h2>{s.fabric.ironing}</h2>
+      <p>{d.ironing}</p>
+    </section>
+  </div>
+
+  {d.damageNotes.length > 0 && (
+    <section class="damage">
+      <h2>{s.fabric.damage}</h2>
+      <ClaimList items={d.damageNotes} sources={entry.sources} />
+    </section>
+  )}
+
+  {d.tips.length > 0 && (
+    <section>
+      <h2>{s.fabric.tips}</h2>
+      <ul>
+        {d.tips.map((tip) => (
+          <li>{tip}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {symbols.length > 0 && (
+    <section>
+      <h2>{s.fabric.careSymbols}</h2>
+      <ul class="symbols">
+        {symbols.map((sym) => (
+          <li>
+            <strong>{sym.meaning[lang]}</strong> — {sym.description[lang]}
+            {site.symbolsPublished && (
+              <>
+                {'. '}
+                <a href={`${symbolsHref}#simbolo-${sym.id}`}>{s.fabric.seeSymbolsGuide}</a>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {entry[lang].body && <Fragment set:html={renderMarkdown(entry[lang].body, entry.sources)} />}
+
+  <Fragment slot="aside">
+    <RelatedLinks
+      title={s.fabric.productsToUse}
+      links={links('products', site.derived.fabricProductsToUse[entry.id])}
+    />
+    <RelatedLinks
+      title={s.fabric.productsToAvoid}
+      links={links('products', site.derived.fabricProductsToAvoid[entry.id])}
+    />
+    <RelatedLinks
+      title={s.fabric.ingredientsToAvoid}
+      links={links('ingredients', site.derived.fabricIngredientsToAvoid[entry.id])}
+    />
+    <RelatedLinks
+      title={s.fabric.guides}
+      links={links('guides', site.derived.fabricGuides[entry.id])}
+    />
+  </Fragment>
+</EntryLayout>
+
+<style>
+  .temp {
+    background: var(--color-fabrics);
+  }
+  .care {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin: var(--space-5) 0;
+  }
+  .care-card {
+    background: var(--color-fabrics);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+  .care-card h2 {
+    font-size: var(--size-h3);
+    margin-top: 0 !important;
+  }
+  .care-card p {
+    margin: 0;
+  }
+  .damage {
+    background: var(--color-bad);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+  }
+  .damage h2 {
+    margin-top: 0 !important;
+    font-size: var(--size-h3);
+  }
+  .damage :global(ul) {
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbols {
+    padding-left: 1.2em;
+  }
+  @media (max-width: 860px) {
+    .care {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

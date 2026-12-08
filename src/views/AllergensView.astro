@@ -1,0 +1,104 @@
+---
+/** Allergen/irritant filter (FR-006): ingredients whose allergenLevel is not "none-known". */
+import AllergenBadge from '../components/AllergenBadge.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { entryUrl, otherLang, pageUrl, sectionUrl } from '../lib/i18n/routes';
+import { byTitle, entriesOf } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const items = entriesOf('ingredients')
+  .filter((e) => e.meta.allergenLevel !== 'none-known')
+  .sort(byTitle(lang));
+---
+
+<BaseLayout
+  lang={lang}
+  title={s.allergens.title}
+  description={s.allergens.intro}
+  counterpartUrl={pageUrl('allergens', otherLang(lang))}
+  current="ingredients"
+>
+  <div class="wrap section-ingredients">
+    <Breadcrumbs
+      items={[
+        { label: s.breadcrumbHome, href: pageUrl('home', lang) },
+        { label: s.nav.ingredients, href: sectionUrl('ingredients', lang) },
+        { label: s.allergens.title },
+      ]}
+      label={lang === 'pt' ? 'Localização' : 'Breadcrumb'}
+    />
+    <header class="intro">
+      <h1>{s.allergens.title}</h1>
+      <p>{s.allergens.intro}</p>
+    </header>
+    {items.length === 0 ? (
+      <p>{s.allergens.empty}</p>
+    ) : (
+      <ul class="list">
+        {items.map((e) => (
+          <li>
+            <h2>
+              <a href={entryUrl('ingredients', e.meta.slug, lang)}>{e[lang].data.title}</a>
+            </h2>
+            <p class="inci">{e.meta.inci}</p>
+            <p>{e[lang].data.summary}</p>
+            <div class="badges">
+              <AllergenBadge
+                lang={lang}
+                level={e.meta.allergenLevel}
+                euFragranceAllergen={e.meta.euFragranceAllergen}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    background: var(--section-color);
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+  .intro p {
+    margin: 0;
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .list li {
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+  }
+  .list h2 {
+    font-size: var(--size-h3);
+    margin: 0;
+  }
+  .inci {
+    color: var(--color-muted);
+    font-weight: 700;
+    margin: 0 0 var(--space-2);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

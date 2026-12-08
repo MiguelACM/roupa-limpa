@@ -1,0 +1,94 @@
+---
+/** Standalone content page (allergies, about): data-model.md "Standalone pages". */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ClaimList from '../components/ClaimList.astro';
+import LastReviewed from '../components/LastReviewed.astro';
+import MedicalDisclaimer from '../components/MedicalDisclaimer.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SourceList from '../components/SourceList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { renderMarkdown } from '../lib/content/citations';
+import type { Page, SectionName } from '../lib/content/load';
+import type { Lang } from '../lib/content/schemas/common';
+import { t } from '../lib/i18n';
+import { otherLang, pageUrl, type PageKey } from '../lib/i18n/routes';
+import { entryLinks, sourcesFor } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  key: Extract<PageKey, 'allergies' | 'about'>;
+}
+const { lang, page, key } = Astro.props;
+const s = t(lang);
+const d = page[lang].data;
+const related = page.meta.related.flatMap((ref) => {
+  const [section, id] = ref.split('/') as [SectionName, string];
+  return entryLinks(section, [id], lang);
+});
+const extra =
+  key === 'allergies' ? [{ label: s.allergens.seeAll, href: pageUrl('allergens', lang) }] : [];
+---
+
+<BaseLayout
+  lang={lang}
+  title={d.title}
+  description={d.summary}
+  counterpartUrl={pageUrl(key, otherLang(lang))}
+  current={key}
+>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[{ label: s.breadcrumbHome, href: pageUrl('home', lang) }, { label: d.title }]}
+      label={lang === 'pt' ? 'Localização' : 'Breadcrumb'}
+    />
+    <div class="grid">
+      <article class="prose">
+        <h1>{d.title}</h1>
+        <p class="summary">{d.summary}</p>
+        {d.claims.length > 0 && (
+          <section class="claims">
+            <ClaimList items={d.claims} sources={page.sources} />
+          </section>
+        )}
+        {page[lang].body && <Fragment set:html={renderMarkdown(page[lang].body, page.sources)} />}
+        <MedicalDisclaimer lang={lang} />
+        <SourceList lang={lang} sources={sourcesFor(page.sources)} />
+        <LastReviewed lang={lang} date={page.meta.lastReviewed} />
+      </article>
+      <aside aria-label={s.related}>
+        <RelatedLinks title={s.related} links={[...extra, ...related]} />
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .summary {
+    font-size: var(--size-lg);
+  }
+  .claims {
+    background: var(--color-hero);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+  .claims :global(ul) {
+    margin: 0;
+  }
+  .claims :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
